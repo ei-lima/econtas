@@ -1,0 +1,186 @@
+{
+  "contas": [
+    {
+      "id": 1759921204654,
+      "descricao": "Tim",
+      "valor_default": 59.9,
+      "vencimento": "10"
+    },
+    {
+      "id": 1759921247603,
+      "descricao": "condomínio",
+      "valor_default": 350,
+      "vencimento": "10"
+    },
+    {
+      "id": 1759921265879,
+      "descricao": "Aluguel",
+      "valor_default": 1500,
+      "vencimento": "10"
+    },
+    {
+      "id": 1759921277972,
+      "descricao": "luz",
+      "valor_default": 180,
+      "vencimento": "10"
+    },
+    {
+      "id": 1759921292089,
+      "descricao": "internet",
+      "valor_default": 120,
+      "vencimento": "10"
+    },
+    {
+      "id": 1759921306220,
+      "descricao": "cartão",
+      "valor_default": 1340,
+      "vencimento": "2"
+    },
+    {
+      "id": 1759921320021,
+      "descricao": "celular",
+      "valor_default": 500,
+      "vencimento": "05"
+    },
+    {
+      "id": 1759921337456,
+      "descricao": "emprestimo",
+      "valor_default": 234,
+      "vencimento": "10"
+    },
+    {
+      "id": 1759921346293,
+      "descricao": "mei",
+      "valor_default": 90,
+      "vencimento": "10"
+    }
+  ],
+  "lancamentos": [
+    {
+      "id": 1759921364019,
+      "mes": "2025-10",
+      "conta_id": 1759921204654,
+      "valor_pago": 59.9,
+      "data_pagamento": "2025-10-08T11:02:44.014Z"
+    },
+    {
+      "id": 1759921364028,
+      "mes": "2025-10",
+      "conta_id": 1759921247603,
+      "valor_pago": 350,
+      "data_pagamento": "2025-10-08T11:02:44.024Z"
+    },
+    {
+      "id": 1759921364036,
+      "mes": "2025-10",
+      "conta_id": 1759921265879,
+      "valor_pago": 1500,
+      "data_pagamento": "2025-10-08T11:02:44.033Z"
+    },
+    {
+      "id": 1759921364042,
+      "mes": "2025-10",
+      "conta_id": 1759921277972,
+      "valor_pago": 180,
+      "data_pagamento": "2025-10-08T11:02:44.040Z"
+    },
+    {
+      "id": 1759921364045,
+      "mes": "2025-10",
+      "conta_id": 1759921292089,
+      "valor_pago": 120,
+      "data_pagamento": "2025-10-08T11:02:44.044Z"
+    },
+    {
+      "id": 1759921364049,
+      "mes": "2025-10",
+      "conta_id": 1759921306220,
+      "valor_pago": 1340,
+      "data_pagamento": "2025-10-08T11:02:44.047Z"
+    },
+    {
+      "id": 1759921364051,
+      "mes": "2025-10",
+      "conta_id": 1759921320021,
+      "valor_pago": 500,
+      "data_pagamento": "2025-10-08T11:02:44.050Z"
+    },
+    {
+      "id": 1759921364054,
+      "mes": "2025-10",
+      "conta_id": 1759921337456,
+      "valor_pago": 234,
+      "data_pagamento": "2025-10-08T11:02:44.053Z"
+    },
+    {
+      "id": 1759921364057,
+      "mes": "2025-10",
+      "conta_id": 1759921346293,
+      "valor_pago": 90,
+      "data_pagamento": "2025-10-08T11:02:44.056Z"
+    },
+    {
+      "id": 1759921406106,
+      "mes": "2025-09",
+      "conta_id": 1759921204654,
+      "valor_pago": 59.9,
+      "data_pagamento": "2025-10-08T11:03:26.101Z"
+    },
+    {
+      "id": 1759921406115,
+      "mes": "2025-09",
+      "conta_id": 1759921247603,
+      "valor_pago": 350,
+      "data_pagamento": "2025-10-08T11:03:26.112Z"
+    },
+    {
+      "id": 1759921406119,
+      "mes": "2025-09",
+      "conta_id": 1759921265879,
+      "valor_pago": 1500,
+      "data_pagamento": "2025-10-08T11:03:26.118Z"
+    },
+    {
+      "id": 1759921406122,
+      "mes": "2025-09",
+      "conta_id": 1759921277972,
+      "valor_pago": 200,
+      "data_pagamento": "2025-10-08T11:03:26.121Z"
+    },
+    {
+      "id": 1759921406125,
+      "mes": "2025-09",
+      "conta_id": 1759921292089,
+      "valor_pago": 120,
+      "data_pagamento": "2025-10-08T11:03:26.124Z"
+    },
+    {
+      "id": 1759921406128,
+      "mes": "2025-09",
+      "conta_id": 1759921306220,
+      "valor_pago": 2700,
+      "data_pagamento": "2025-10-08T11:03:26.127Z"
+    },
+    {
+      "id": 1759921406131,
+      "mes": "2025-09",
+      "conta_id": 1759921320021,
+      "valor_pago": 500,
+      "data_pagamento": "2025-10-08T11:03:26.130Z"
+    },
+    {
+      "id": 1759921406134,
+      "mes": "2025-09",
+      "conta_id": 1759921337456,
+      "valor_pago": 234,
+      "data_pagamento": "2025-10-08T11:03:26.133Z"
+    },
+    {
+      "id": 1759921406137,
+      "mes": "2025-09",
+      "conta_id": 1759921346293,
+      "valor_pago": 90,
+      "data_pagamento": "2025-10-08T11:03:26.136Z"
+    }
+  ]
+}

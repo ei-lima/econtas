@@ -1,0 +1,219 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>eContas — Painel</title>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+        <style>
+            /* reduzir padding do hero para ocupar menos espaço vertical */
+            .hero.is-small { padding: 0.75rem 1rem }
+            /* reduzir o espaçamento superior das seções para aproximar o conteúdo do header */
+            section.section { padding-top: 0.75rem; padding-bottom: 1.5rem }
+            .card-value { font-size: 1.75rem; font-weight: 700 }
+            .nav-buttons a { margin-right: 0.5rem }
+            /* breadcrumb compacto */
+            #breadcrumb { margin-bottom: 0.75rem }
+        </style>
+        <!-- Chart.js -->
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    </head>
+    <body>
+        <section class="hero is-primary is-small">
+            <div class="hero-body">
+                <!doctype html>
+                <html>
+                    <head>
+                        <meta charset="utf-8">
+                        <meta name="viewport" content="width=device-width,initial-scale=1">
+                        <title>eContas — Painel</title>
+                        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+                        <style>
+                            /* reduzir padding do hero para ocupar menos espaço vertical */
+                            .hero.is-small { padding: 0.75rem 1rem }
+                            /* reduzir o espaçamento superior das seções para aproximar o conteúdo do header */
+                            section.section { padding-top: 0.75rem; padding-bottom: 1.5rem }
+                            .card-value { font-size: 1.75rem; font-weight: 700 }
+                            .nav-buttons a { margin-right: 0.5rem }
+                            /* breadcrumb compacto */
+                            #breadcrumb { margin-bottom: 0.75rem }
+                        </style>
+                        <!-- Chart.js -->
+                        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+                    </head>
+                    <body>
+                        <section class="hero is-primary is-small">
+                            <div class="hero-body">
+                                <div class="container">
+                                    <h1 class="title">eContas</h1>
+                                    <h2 class="subtitle">Gerenciador simples de contas e lançamentos</h2>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="section">
+                            <div class="container">
+                                <div id="breadcrumb" class="mb-3"></div>
+                                <div class="columns is-vcentered">
+                                    <div class="column is-8">
+                                        <div class="columns is-multiline">
+                                            <div class="column is-one-third">
+                                                <div class="card">
+                                                    <div class="card-content">
+                                                        <p class="heading">Contas cadastradas</p>
+                                                        <p id="num-contas" class="card-value">—</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="column is-one-third">
+                                                <div class="card">
+                                                    <div class="card-content">
+                                                        <p id="heading-gasto-mes" class="heading">Gasto mês atual</p>
+                                                        <p id="gasto-mes" class="card-value">—</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="column is-one-third">
+                                                <div class="card">
+                                                    <div class="card-content">
+                                                        <p id="heading-gasto-ano" class="heading">Gasto do ano</p>
+                                                        <p id="gasto-ano" class="card-value">—</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="box">
+                                            <h3 class="title is-5">Ações rápidas</h3>
+                                            <div class="nav-buttons">
+                                                <a class="button is-link" href="/contas.html">
+                                                    <span class="icon">
+                                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5zM12 14c-4.418 0-8 2.239-8 5v1h16v-1c0-2.761-3.582-5-8-5z" fill="currentColor"/></svg>
+                                                    </span>
+                                                    <span>Gerenciar Contas</span>
+                                                </a>
+                                                <a class="button is-primary" href="/lancamentos.html">
+                                                    <span class="icon">
+                                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.103 0-2 .897-2 2v12c0 1.103.897 2 2 2h14c1.103 0 2-.897 2-2V6c0-1.103-.897-2-2-2zM7 10h10v2H7v-2zm0 4h6v2H7v-2z" fill="currentColor"/></svg>
+                                                    </span>
+                                                    <span>Lançar Pagamentos</span>
+                                                </a>
+                                                <a class="button is-info" href="/dashboard.html">
+                                                    <span class="icon">
+                                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 3v18h18v-2H5V3H3zm14 6v10h2V9h-2zM9 13v6h2v-6H9zM5 17v2h2v-2H5z" fill="currentColor"/></svg>
+                                                    </span>
+                                                    <span>Ver Dashboard</span>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="column is-4">
+                                        <div class="card">
+                                            <div class="card-content">
+                                                <h4 class="title is-6">Gráficos</h4>
+                                                <p class="subtitle is-7">Gastos por conta (mês atual)</p>
+                                                <canvas id="chartByAccount" height="160"></canvas>
+                                                <p class="subtitle is-7" style="margin-top:1rem">Gastos por mês (últimos 12 meses)</p>
+                                                <canvas id="chartByMonth" height="160"></canvas>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </section>
+
+                        <script type="module">
+                            import { getContas, getResumo } from './js/api.js'
+                            import { showMessage, renderBreadcrumbs } from './js/ui.js'
+
+                            renderBreadcrumbs('breadcrumb', [ { label: 'Home', href: '/' }, { label: 'Painel' } ])
+
+                            async function loadHome() {
+                                try {
+                                    const contas = await getContas()
+                                    document.getElementById('num-contas').textContent = String(contas.length)
+
+                                    const today = new Date()
+                                    const mes = today.toISOString().slice(0,7)
+                                    const ano = String(today.getFullYear())
+                                    const rmes = await getResumo({ mes })
+                                    const rano = await getResumo({ ano })
+                                    const br = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' })
+                                    document.getElementById('gasto-mes').textContent = br.format(rmes.total || 0)
+                                    document.getElementById('gasto-ano').textContent = br.format(rano.total || 0)
+                                    // exibir mês por extenso no heading
+                                    const monthName = new Intl.DateTimeFormat('pt-BR', { month: 'long' }).format(new Date())
+                                    document.getElementById('heading-gasto-mes').textContent = `Gasto mês atual: ${monthName.charAt(0).toUpperCase() + monthName.slice(1)}`
+                                    document.getElementById('heading-gasto-ano').textContent = `Gasto do ano ${ano}`
+
+                                    // pegar lançamentos do mês atual (usados para o gráfico por conta)
+                                    const resp = await fetch(`/lancamentos/${encodeURIComponent(mes)}`)
+                                    if (!resp.ok) throw new Error('Falha ao carregar lançamentos')
+                                    const lancs = await resp.json()
+
+                                    // --- Gráfico por conta (mês atual) ---
+                                    try {
+                                        const byAccount = {}
+                                        lancs.forEach(l => {
+                                            byAccount[l.conta_id] = (byAccount[l.conta_id] || 0) + Number(l.valor_pago || 0)
+                                        })
+                                        const accountLabels = []
+                                        const accountData = []
+                                        contas.forEach(c => {
+                                            if (byAccount[c.id]) {
+                                                accountLabels.push(c.descricao)
+                                                accountData.push(byAccount[c.id])
+                                            }
+                                        })
+                                        const ctxAcc = document.getElementById('chartByAccount').getContext('2d')
+                                        new Chart(ctxAcc, {
+                                            type: 'bar',
+                                            data: {
+                                                labels: accountLabels,
+                                                datasets: [{ label: 'Gasto (mês atual)', data: accountData, backgroundColor: 'rgba(54,162,235,0.6)' }]
+                                            }
+                                        })
+                                    } catch (err) {
+                                        console.warn('Erro ao gerar gráfico por conta', err)
+                                    }
+
+                                    // --- Gráfico por mês (últimos 12 meses) ---
+                                    try {
+                                        const allResp = await fetch('/lancamentos')
+                                        const allLancs = allResp.ok ? await allResp.json() : []
+                                        const months = []
+                                        const monthSums = {}
+                                        for (let i = 11; i >= 0; i--) {
+                                            const d = new Date(); d.setMonth(d.getMonth() - i)
+                                            const label = d.toISOString().slice(0,7)
+                                            months.push(label)
+                                            monthSums[label] = 0
+                                        }
+                                        allLancs.forEach(l => {
+                                            if (monthSums.hasOwnProperty(l.mes)) monthSums[l.mes] += Number(l.valor_pago || 0)
+                                        })
+                                        const monthData = months.map(m => monthSums[m] || 0)
+                                        const ctxMonth = document.getElementById('chartByMonth').getContext('2d')
+                                        new Chart(ctxMonth, {
+                                            type: 'line',
+                                            data: {
+                                                labels: months,
+                                                datasets: [{ label: 'Gasto por mês', data: monthData, borderColor: 'rgba(255,99,132,0.8)', backgroundColor: 'rgba(255,99,132,0.2)', tension: 0.2 }]
+                                            }
+                                        })
+                                    } catch (err) {
+                                        console.warn('Erro ao gerar gráfico por mês', err)
+                                    }
+
+                                } catch (err) {
+                                    showMessage('Erro ao carregar dados iniciais', 'is-danger')
+                                    console.error(err)
+                                }
+                            }
+
+                            loadHome()
+                        </script>
+                    </body>
+                </html>

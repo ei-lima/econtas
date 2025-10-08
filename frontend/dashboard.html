@@ -1,0 +1,95 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<section class="section">
+  <div class="container">
+    <div id="breadcrumb" class="mb-3"></div>
+    <h1 class="title">Dashboard</h1>
+    <div class="columns">
+      <div class="column">
+        <div class="box">
+          <h2 class="subtitle">Gasto este mês</h2>
+          <p id="gasto-mes" class="is-size-4">—</p>
+        </div>
+        <div class="box">
+          <h2 class="subtitle">Gasto este ano</h2>
+          <p id="gasto-ano" class="is-size-4">—</p>
+        </div>
+      </div>
+      <div class="column">
+        <canvas id="chartMes" height="200" aria-label="Gráfico de gastos por mês" role="img"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script type="module">
+import { getResumo } from './js/api.js'
+import { showMessage, renderBreadcrumbs } from './js/ui.js'
+
+const gastoMesEl = document.getElementById('gasto-mes')
+const gastoAnoEl = document.getElementById('gasto-ano')
+const canvas = document.getElementById('chartMes')
+const ctx = canvas ? canvas.getContext('2d') : null
+
+async function load() {
+  try {
+    gastoMesEl.textContent = 'Carregando...'
+    gastoAnoEl.textContent = 'Carregando...'
+    const today = new Date()
+    const mes = today.toISOString().slice(0,7)
+    const ano = String(today.getFullYear())
+    const rmes = await getResumo({ mes })
+    const rano = await getResumo({ ano })
+  const br = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' })
+  gastoMesEl.textContent = br.format(rmes.total || 0)
+  gastoAnoEl.textContent = br.format(rano.total || 0)
+
+    // gráfico simples: últimos 6 meses
+    // últimos 6 meses (labels por extenso em pt-BR)
+    const months = []
+    for (let i = 5; i >= 0; i--) {
+      const d = new Date(); d.setMonth(d.getMonth() - i)
+      months.push(new Date(d.getFullYear(), d.getMonth(), 1))
+    }
+    const monthKeys = months.map(d => d.toISOString().slice(0,7))
+    const monthLabels = months.map(d => new Intl.DateTimeFormat('pt-BR', { month: 'short', year: 'numeric' }).format(d))
+    const promises = monthKeys.map(m => getResumo({ mes: m }).catch(err => { console.error('getResumo failed for', m, err); return { total: 0 } }))
+    const results = await Promise.all(promises)
+    const data = results.map(r => r.total || 0)
+
+    console.debug('Dashboard months', monthKeys, 'labels', monthLabels, 'data', data)
+
+    if (ctx) {
+      try {
+        new Chart(ctx, {
+          type: 'bar',
+          data: { labels: monthLabels, datasets: [{ label: 'Gastos', data, backgroundColor: 'rgba(54,162,235,0.6)' }] },
+          options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } } }
+        })
+      } catch (err) {
+        console.error('Erro ao criar Chart', err)
+        showMessage('Erro ao desenhar gráfico', 'is-danger')
+      }
+    } else {
+      console.warn('Canvas context not available for chartMes')
+    }
+  } catch (err) {
+    showMessage('Erro ao carregar dashboard', 'is-danger')
+    gastoMesEl.textContent = '-'
+    gastoAnoEl.textContent = '-'
+  }
+}
+
+load()
+renderBreadcrumbs('breadcrumb', [ { label: 'Home', href: '/' }, { label: 'Dashboard' } ])
+</script>
+</body>
+</html>

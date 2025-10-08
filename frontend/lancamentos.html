@@ -1,0 +1,96 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Lançamentos</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+</head>
+<body>
+<section class="section">
+  <div class="container">
+    <div id="breadcrumb" class="mb-3"></div>
+    <h1 class="title">Lançamentos por Mês</h1>
+    <div class="field">
+      <label class="label">Selecione o mês</label>
+      <div class="control">
+        <input id="mes" type="month" class="input" />
+      </div>
+    </div>
+
+    <div id="lista" class="box"></div>
+
+    <div class="control"><button id="salvar-lanc" class="button is-primary">Salvar lançamentos</button></div>
+  </div>
+</section>
+
+<script type="module">
+import { getContas, getLancamentos, createLancamento } from './js/api.js'
+import { showMessage, confirmAction, setLoading, renderBreadcrumbs } from './js/ui.js'
+
+const mesInput = document.getElementById('mes')
+const lista = document.getElementById('lista')
+const salvar = document.getElementById('salvar-lanc')
+
+let contas = []
+
+async function loadContas() {
+  contas = await getContas()
+}
+
+function renderList() {
+  lista.innerHTML = ''
+  contas.forEach(c => {
+    const div = document.createElement('div')
+    div.className = 'field'
+    div.innerHTML = `<label class="label">${c.descricao} (venc: ${c.vencimento})</label><div class="control"><input class="input valor" data-id="${c.id}" value="${Number(c.valor_default).toFixed(2)}" /></div>`
+    lista.appendChild(div)
+  })
+}
+
+mesInput.addEventListener('change', async () => {
+  const m = mesInput.value
+  if (!m) return
+  try {
+    const lancs = await getLancamentos(m)
+    await loadContas()
+    // merge: if lanc exists for conta, replace value
+    contas.forEach(c => {
+      const found = lancs.find(l => l.conta_id === c.id)
+      if (found) c.valor_default = found.valor_pago
+    })
+    renderList()
+  } catch (err) {
+    showMessage('Erro ao carregar lançamentos para o mês', 'is-danger')
+  }
+})
+
+salvar.addEventListener('click', async () => {
+  const m = mesInput.value
+  if (!m) return showMessage('Selecione um mês', 'is-danger')
+  try {
+    // verificar se já há lançamentos para o mês
+    const existentes = await getLancamentos(m)
+    if (existentes.length > 0) {
+      if (!confirmAction('Já existem lançamentos para este mês. Deseja criar duplicados?')) return
+    }
+    const inputs = document.querySelectorAll('.valor')
+    setLoading(salvar, true)
+    for (const inp of inputs) {
+      const id = Number(inp.dataset.id)
+      const valor = Number(inp.value || 0)
+      await createLancamento({ mes: m, conta_id: id, valor_pago: valor, data_pagamento: new Date().toISOString() })
+    }
+    showMessage('Lançamentos salvos', 'is-success')
+  } catch (err) {
+    showMessage('Erro ao salvar lançamentos', 'is-danger')
+  } finally {
+    setLoading(salvar, false)
+  }
+})
+
+loadContas().then(renderList)
+renderBreadcrumbs('breadcrumb', [ { label: 'Home', href: '/' }, { label: 'Lançamentos' } ])
+</script>
+</body>
+</html>
